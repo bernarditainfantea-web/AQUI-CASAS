@@ -5933,8 +5933,20 @@ async function submitContact() {
     return;
   }
 
+  trackContactSuccess(property);
   document.getElementById('cForm').style.display = 'none';
   document.getElementById('cSuccess').style.display = 'block';
+}
+
+// Evento de éxito "Contacto con nosotros": solo se dispara cuando el contacto se guardó bien.
+// No envía nombre, teléfono ni email a Meta/Google.
+function trackContactSuccess(property) {
+  const origen = property ? 'ficha_propiedad' : 'consulta_general';
+  const params = { origen };
+  if (property?.name) params.propiedad = property.name;
+  try { if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'Contacto con nosotros exitoso', content_category: origen }); } catch (e) {}
+  try { if (typeof gtag === 'function') gtag('event', 'contacto_exitoso', params); } catch (e) {}
+  try { (window.dataLayer = window.dataLayer || []).push({ event: 'contacto_exitoso_gtm', contacto_origen: origen, contacto_propiedad: params.propiedad || '' }); } catch (e) {}
 }
 
 function renderPiePopupProperties() {
