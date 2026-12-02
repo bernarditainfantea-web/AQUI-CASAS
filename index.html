@@ -2162,6 +2162,7 @@
       margin-top:6px;
     }
     .c-submit:hover{background:var(--gold-2);color:var(--white)}
+    .c-submit:disabled{opacity:.6;cursor:wait}
     .c-note{text-align:center;font-size:.8rem;color:rgba(255,255,255,.56);margin-top:10px}
     .c-success{display:none;text-align:center;padding:12px 0 4px}
     .c-success h4{
@@ -3205,7 +3206,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <label for="cMensaje">Mensaje</label>
           <textarea id="cMensaje" placeholder="Cuéntanos qué te interesa o qué necesitas revisar."></textarea>
         </div>
-        <button class="c-submit" type="button" onclick="submitContact()">Quiero que me contacten</button>
+        <button class="c-submit" id="cSubmit" type="button" onclick="submitContact()">Quiero que me contacten</button>
         <p class="c-note">Tus datos son confidenciales.</p>
       </div>
       <div class="c-success" id="cSuccess">
@@ -5900,7 +5901,11 @@ function closeContactOutside(event) {
   }
 }
 
+let contactSubmitting = false;
+
 async function submitContact() {
+  // Evita envíos duplicados (doble clic) mientras se guarda el contacto.
+  if (contactSubmitting) return;
   const nombre = document.getElementById('cNombre').value.trim();
   const telefono = document.getElementById('cTelefono').value.trim();
 
@@ -5925,7 +5930,22 @@ async function submitContact() {
     fecha_contacto: new Date().toISOString()
   };
 
-  const { error } = await _supabase.from('contactos').insert(lead);
+  const submitBtn = document.getElementById('cSubmit');
+  const submitLabel = submitBtn.textContent;
+  contactSubmitting = true;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Enviando…';
+
+  let error = null;
+  try {
+    ({ error } = await _supabase.from('contactos').insert(lead));
+  } catch (e) {
+    error = e;
+  } finally {
+    contactSubmitting = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = submitLabel;
+  }
 
   if (error) {
     console.error('Error al guardar contacto:', error);
