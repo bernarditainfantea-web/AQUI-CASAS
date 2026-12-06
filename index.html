@@ -4741,13 +4741,24 @@ function buildPropertyPath(id) {
   return `/propiedad/${encodeURIComponent(id)}`;
 }
 
-function buildCatalogPath(filters = {}) {
+const CATALOG_FILTER_KEYS = ['buscar', 'region', 'comuna', 'operacion', 'tipo', 'dorm', 'banos', 'm2', 'precioMin', 'precioMax'];
+
+function buildCatalogPath(filters = {}, options = {}) {
+  const { keepExtraParams = false } = options;
   const params = new URLSearchParams();
   Object.entries(filters).forEach(([key, value]) => {
+    // La región se deduce de la comuna al leer la URL: no se repite.
+    if (key === 'region' && filters.comuna) return;
     if (value !== undefined && value !== null && String(value).trim() !== '') {
       params.set(key, String(value));
     }
   });
+  if (keepExtraParams) {
+    // Conserva parámetros que no son filtros (gclid, utm_*, fbclid...) para no romper la atribución de anuncios.
+    new URLSearchParams(window.location.search).forEach((value, key) => {
+      if (!CATALOG_FILTER_KEYS.includes(key)) params.append(key, value);
+    });
+  }
   const query = params.toString();
   return `/propiedades${query ? `?${query}` : ''}`;
 }
@@ -4775,6 +4786,53 @@ function getCatalogFiltersFromRoute() {
     precioMin: params.get('precioMin') || '',
     precioMax: params.get('precioMax') || ''
   };
+}
+
+function findOptionByParam(options, rawValue) {
+  const slug = slugify(rawValue);
+  if (!slug) return null;
+  const candidates = [slug, slug.replace(/es$/, ''), slug.replace(/s$/, '')];
+  for (const candidate of candidates) {
+    const match = options.find(option => slugify(option.value) === candidate || slugify(option.label) === candidate);
+    if (match) return match;
+  }
+  return null;
+}
+
+function findSelectValueByParam(selectId, rawValue) {
+  const value = String(rawValue || '').trim();
+  const select = document.getElementById(selectId);
+  return value && [...select.options].some(option => option.value === value) ? value : '';
+}
+
+// Convierte los parámetros de la URL (?comuna=maipu, ?comuna=Peñaflor, ?tipo=casas...) en values válidos
+// de los selects. Lo que no existe se descarta, así una URL mal escrita muestra todas las propiedades.
+function normalizeRouteFilters(filters = {}) {
+  const normalized = { ...filters };
+  const region = findOptionByParam(STATE.regions || [], filters.region);
+  normalized.region = region ? region.value : '';
+  normalized.comuna = '';
+
+  const comunaSlug = slugify(filters.comuna);
+  if (comunaSlug) {
+    for (const [regionKey, comunas] of Object.entries(STATE.comunasByRegion || {})) {
+      const comuna = findOptionByParam(comunas, comunaSlug);
+      const comunaRegion = (STATE.regions || []).find(item => item.key === regionKey);
+      if (comuna && comunaRegion) {
+        normalized.region = comunaRegion.value;
+        normalized.comuna = comuna.value;
+        break;
+      }
+    }
+  }
+
+  const operacion = findOptionByParam(STATE.catalogs.operaciones || [], filters.operacion);
+  normalized.operacion = operacion ? operacion.value : '';
+  const tipo = findOptionByParam(STATE.catalogs.tipos || [], filters.tipo);
+  normalized.tipo = tipo ? tipo.value : '';
+  normalized.dorm = findSelectValueByParam('fDorm', filters.dorm);
+  normalized.banos = findSelectValueByParam('fBanos', filters.banos);
+  return normalized;
 }
 
 function setFiltersInUI(filters = {}) {
@@ -4943,6 +5001,30 @@ function filterProperties(filters) {
   });
 }
 
+const DEFAULT_DOCUMENT_TITLE = document.title;
+
+function pluralizeLabel(label) {
+  const text = String(label || '').trim();
+  if (!text) return '';
+  return /[aeiouáéíóú]$/i.test(text) ? `${text}s` : `${text}es`;
+}
+
+function buildCatalogTitle(filters = {}) {
+  const tipo = STATE.catalogs.tipos.find(item => item.value === filters.tipo);
+  const operacion = STATE.catalogs.operaciones.find(item => item.value === filters.operacion);
+  const region = STATE.regions.find(item => item.value === filters.region);
+  const comuna = filters.comuna
+    ? (STATE.comunasByRegion[slugify(filters.region)] || []).find(item => item.value === filters.comuna)
+    : null;
+  const place = comuna ? comuna.label : (region ? region.label : '');
+  if (!tipo && !operacion && !place) return DEFAULT_DOCUMENT_TITLE;
+
+  const parts = [tipo ? pluralizeLabel(tipo.label) : 'Propiedades'];
+  if (operacion) parts.push(`en ${operacion.label.toLowerCase()}`);
+  if (place) parts.push(`en ${place}`);
+  return `${parts.join(' ')} | Aquí Casas`;
+}
+
 function updateResultsUI(properties, filters) {
   STATE.filteredProperties = properties;
   renderProperties(properties);
@@ -4971,7 +5053,8 @@ function applyFilters(options = {}) {
   markPendingFilters();
 
   if (isCatalogRoute()) {
-    history.replaceState({ catalog: true }, '', buildCatalogPath(filters));
+    history.replaceState({ catalog: true }, '', buildCatalogPath(filters, { keepExtraParams: true }));
+    document.title = buildCatalogTitle(filters);
   }
 
   if (scrollToResults) {
@@ -5650,6 +5733,7 @@ function hydratePropertyMortgageCalculatorEvents() {
 
 function showHomePage() {
   STATE.activePropertyId = null;
+  document.title = DEFAULT_DOCUMENT_TITLE;
   document.getElementById('homePage').style.display = '';
   document.getElementById('landingSections').style.display = '';
   document.getElementById('catalogSections').style.display = 'none';
@@ -5663,7 +5747,7 @@ function showHomePage() {
   syncAnchorsForRoute();
 }
 
-function showCatalogPage(filters = getCatalogFiltersFromRoute()) {
+function showCatalogPage(filters = normalizeRouteFilters(getCatalogFiltersFromRoute())) {
   STATE.activePropertyId = null;
   document.getElementById('homePage').style.display = '';
   document.getElementById('landingSections').style.display = 'none';
@@ -5681,6 +5765,7 @@ function showCatalogPage(filters = getCatalogFiltersFromRoute()) {
 function showPropertyPage(property) {
   const addressBlock = document.getElementById('pAddressBlock');
   const descriptionBlock = document.getElementById('pDescriptionBlock');
+  document.title = DEFAULT_DOCUMENT_TITLE;
   document.getElementById('homePage').style.display = 'none';
   document.getElementById('propertyPage').classList.add('open');
   document.getElementById('propertyPageContent').style.display = 'block';
@@ -6047,7 +6132,9 @@ async function bootstrap() {
   buildPropertyIndexes();
   syncFilterOptions();
   renderHomePreviewProperties();
-  applyFilters();
+  // En /propiedades el filtrado lo hace handleRouteChange con los parámetros de la URL;
+  // aplicarlo antes con la UI vacía reescribía la URL a /propiedades y perdía ?comuna=...
+  if (!isCatalogRoute()) applyFilters();
   await handleRouteChange();
   await ufReady;
 }
