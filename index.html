@@ -60,6 +60,7 @@
       --sand:#ebe4d7;
       --ink:#24416d;
       --muted:#6f829f;
+      --danger:#b91c1c;
       --border:rgba(15,43,91,.12);
       --shadow:0 20px 60px rgba(15,43,91,.12);
       --shadow-soft:0 10px 30px rgba(15,43,91,.08);
@@ -526,7 +527,7 @@
       line-height:1.45;
       min-height:20px;
     }
-    .price-display-note.error{color:#b15b4f}
+    .price-display-note.error{color:var(--danger)}
     .filter-grid{
       display:grid;
       grid-template-columns:repeat(8,minmax(0,1fr));
@@ -572,12 +573,12 @@
       background-repeat:no-repeat;
       padding-right:34px;
     }
-    .filter-group input::placeholder{color:#96a4bb}
+    .filter-group input::placeholder{color:rgba(111,130,159,.7)}
     .filter-group input:focus,
     .filter-group select:focus{border-color:rgba(212,169,64,.95);box-shadow:0 0 0 4px rgba(212,169,64,.12)}
     .filter-group select:disabled{
-      background-color:#f2f4f7;
-      color:#8c98ac;
+      background-color:var(--offwhite);
+      color:var(--muted);
       cursor:not-allowed;
     }
     .filter-actions{
@@ -1000,7 +1001,7 @@
       padding:22px;
       margin-top:4px;
       border-radius:24px;
-      background:linear-gradient(180deg, #fbfaf7, #f3ede2);
+      background:linear-gradient(180deg, var(--white), var(--offwhite));
       border:1px solid rgba(15,43,91,.08);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
     }
@@ -1098,7 +1099,7 @@
       min-height:48px;
       padding:0 14px;
       border-radius:15px;
-      background:#f7f4ef;
+      background:var(--offwhite);
       border:1px solid rgba(15,43,91,.08);
     }
     .mortgage-input-shell span{
@@ -1141,7 +1142,7 @@
       min-height:44px;
       border-radius:14px;
       border:1px solid rgba(15,43,91,.1);
-      background:#f7f4ef;
+      background:var(--offwhite);
       color:var(--navy);
       font-weight:700;
       cursor:pointer;
@@ -1174,7 +1175,7 @@
       line-height:1.05;
     }
     .mortgage-result-card.featured{
-      background:linear-gradient(135deg, var(--navy), #204b92);
+      background:linear-gradient(135deg, var(--navy), var(--navy-3));
     }
     .mortgage-result-card.featured span,
     .mortgage-result-card.featured strong{
@@ -1297,7 +1298,7 @@
       border-radius:50%;
       display:grid;
       place-items:center;
-      background:rgba(183,140,54,.12);
+      background:rgba(184,144,46,.12);
       color:var(--gold-deep);
       font-family:var(--body-font);
       font-size:1.4rem;
@@ -1329,7 +1330,7 @@
     .properties{padding-top:52px}
     .catalog-hero{
       padding:calc(var(--nav-height) + 34px) 5vw 24px;
-      background:linear-gradient(180deg, #f8f3eb 0%, #f4efe7 100%);
+      background:linear-gradient(180deg, var(--white) 0%, var(--offwhite) 100%);
     }
     .catalog-hero-shell{
       max-width:1260px;
@@ -1438,7 +1439,7 @@
       left:0;
       right:0;
       background:rgba(185,28,28,.9);
-      color:#fff;
+      color:var(--white);
       text-align:center;
       padding:8px 0;
       font-size:.75rem;
@@ -1672,7 +1673,7 @@
       transition:transform .2s;
     }
     .wa-btn:hover{transform:scale(1.06)}
-    .wa-btn svg{width:29px;height:29px;fill:#fff}
+    .wa-btn svg{width:29px;height:29px;fill:var(--white)}
 
     .modal-overlay,
     .contact-overlay{
@@ -1717,7 +1718,7 @@
       max-height:78vh;
       object-fit:contain;
       border-radius:24px;
-      background:#08172f;
+      background:var(--navy-2);
     }
     .lightbox-close,
     .lightbox-nav{
@@ -1807,7 +1808,7 @@
     }
     .modal-media{
       padding:22px 22px 22px 22px;
-      background:linear-gradient(180deg, #faf8f4, #f2ece1);
+      background:linear-gradient(180deg, var(--white), var(--offwhite));
       border-right:1px solid rgba(15,43,91,.08);
       position:relative;
     }
@@ -1984,7 +1985,7 @@
     }
     .modal-badges .badge-reserved{
       background:rgba(185,28,28,.1);
-      color:#b91c1c;
+      color:var(--danger);
     }
     .modal-attrs{
       margin:24px 0;
@@ -1993,7 +1994,7 @@
       gap:12px;
     }
     .modal-attr{
-      background:#f7f4ef;
+      background:var(--offwhite);
       border-radius:18px;
       padding:16px 14px;
       text-align:center;
@@ -2042,7 +2043,7 @@
     .property-page-address{
       border:1px solid rgba(15,43,91,.08);
       border-radius:18px;
-      background:#fcfaf6;
+      background:var(--offwhite);
       overflow:hidden;
     }
     .property-page-address summary{
@@ -2206,7 +2207,7 @@
       display:flex;align-items:center;justify-content:center;
       transition:background .2s,color .2s;
     }
-    .pie-popup-close:hover{background:rgba(255,255,255,.16);color:#fff}
+    .pie-popup-close:hover{background:rgba(255,255,255,.16);color:var(--white)}
     .pie-popup-close svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.5;fill:none}
     .pie-popup h3{
       font-family:var(--display-font);
@@ -5175,7 +5176,7 @@ function hydrateHomeFilterEvents() {
 function createMapIcon() {
   return L.divIcon({
     className: '',
-    html: '<div style="width:28px;height:28px;background:#d4a940;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #0a1f42;box-shadow:0 4px 12px rgba(0,0,0,.3)"></div>',
+    html: '<div style="width:28px;height:28px;background:var(--gold);border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid var(--navy-2);box-shadow:0 4px 12px rgba(0,0,0,.3)"></div>',
     iconSize: [28, 28],
     iconAnchor: [14, 28],
     popupAnchor: [0, -30]
