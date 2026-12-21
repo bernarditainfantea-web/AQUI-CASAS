@@ -2,7 +2,13 @@
 en data/referencia-zona.json, que es lo que lee el sitio.
 
 Uso:
-    python3 scripts/importar-tasacion.py ruta/a/Tasacion_zona_propiedades.xlsx
+    python3 scripts/importar-tasacion.py planilla1.xlsx [planilla2.xlsx ...]
+
+Acepta dos formatos:
+- "Tasación zona" + "Cantidad por rango": filas por ROL; el cruce casa OFINET
+  <-> ROL vive en data/rol-por-propiedad.json.
+- "Tasación barrio": filas ya identificadas por número de casa (columna "Casa").
+  No trae tramos de precio: el sitio muestra el rango mínimo-máximo.
 
 Requiere openpyxl (pip install openpyxl). El cruce casa OFINET <-> ROL vive en
 data/rol-por-propiedad.json: agrega ahí cada casa publicada con su ROL.
@@ -39,8 +45,39 @@ def parse_rango(etiqueta):
     return numeros[0], numeros[1] + 1
 
 
-def main(ruta_xlsx):
-    wb = openpyxl.load_workbook(ruta_xlsx, data_only=True)
+def fila_a_datos(r, rol, confirmado, tramos):
+    return {
+        "rol": rol,
+        "comuna": r["Comuna"],
+        "tipo": r.get("Tipo") or "Casa",
+        "radioKm": num(r["Radio (km)"]),
+        "ventas": int(r["N° ventas"] or 0),
+        "minUf": num(r.get("Mínimo UF", r.get("Más barata UF"))),
+        "promedioUf": num(r["Promedio UF"]),
+        "medianaUf": num(r["Mediana UF"]),
+        "maxUf": num(r.get("Máximo UF", r.get("Más alta UF"))),
+        "ufM2Mediana": num(r["UF/m² mediana"]),
+        "m2MedianoZona": num(r["m² mediano zona"]),
+        "confianza": r["Confianza"],
+        "confirmado": confirmado,
+        "tramos": tramos,
+    }
+
+
+def leer_barrio(wb):
+    """Formato 'Tasación barrio': una fila por casa OFINET (columna 'Casa')."""
+    hoja = wb["Tasación barrio"]
+    encabezado = [c.value for c in hoja[1]]
+    salida = {}
+    for fila in hoja.iter_rows(min_row=2, values_only=True):
+        if not fila or fila[0] in (None, ""):
+            continue
+        r = dict(zip(encabezado, fila))
+        salida[str(int(r["Casa"]))] = fila_a_datos(r, None, True, [])
+    return salida
+
+
+def leer_zona(wb):
     zona = wb["Tasación zona"]
     rangos = wb["Cantidad por rango"]
 
@@ -70,22 +107,18 @@ def main(ruta_xlsx):
         if not r:
             print(f"AVISO: el ROL {rol} (casa {nro}) no está en la planilla", file=sys.stderr)
             continue
-        salida[nro] = {
-            "rol": rol,
-            "comuna": r["Comuna"],
-            "tipo": r["Tipo"],
-            "radioKm": num(r["Radio (km)"]),
-            "ventas": int(r["N° ventas"] or 0),
-            "minUf": num(r["Mínimo UF"]),
-            "promedioUf": num(r["Promedio UF"]),
-            "medianaUf": num(r["Mediana UF"]),
-            "maxUf": num(r["Máximo UF"]),
-            "ufM2Mediana": num(r["UF/m² mediana"]),
-            "m2MedianoZona": num(r["m² mediano zona"]),
-            "confianza": r["Confianza"],
-            "confirmado": bool(info.get("confirmado")),
-            "tramos": tramos.get(rol, []),
-        }
+        salida[nro] = fila_a_datos(r, rol, bool(info.get("confirmado")), tramos.get(rol, []))
+    return salida
+
+
+def main(rutas):
+    salida = {}
+    for ruta in rutas:
+        wb = openpyxl.load_workbook(ruta, data_only=True)
+        if "Tasación barrio" in wb.sheetnames:
+            salida.update(leer_barrio(wb))
+        if "Tasación zona" in wb.sheetnames:
+            salida.update(leer_zona(wb))
 
     datos = {
         "fuente": "Compraventas inscritas en el Conservador de Bienes Raíces (vía HousePricing)",
@@ -98,6 +131,6 @@ def main(ruta_xlsx):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) < 2:
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(sys.argv[1:])

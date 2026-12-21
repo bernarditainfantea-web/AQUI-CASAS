@@ -997,6 +997,24 @@
       border-radius:4px 4px 0 0;
     }
     .price-ref-bar.is-own{background:#9fb0cb}
+    .price-ref-chart.is-range{height:110px;border-bottom:0}
+    .price-ref-chart.is-range .price-ref-bars{position:relative;display:block}
+    .price-ref-range{
+      position:absolute;
+      bottom:18px;
+      height:14px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#dfe4ec,#c9cfd9 50%,#dfe4ec);
+    }
+    .price-ref-range-median{
+      position:absolute;
+      bottom:12px;
+      width:3px;
+      height:26px;
+      margin-left:-1px;
+      border-radius:2px;
+      background:#9fb0cb;
+    }
     .price-ref-marker{
       position:absolute;
       top:0;bottom:0;
@@ -5996,35 +6014,58 @@ async function renderPriceReference(property) {
   const preview = new URLSearchParams(location.search).get('referencia') === 'preview';
   if (requestId !== priceReferenceRequest || !ref?.disponible) return;
   if (!ref.confirmado && !preview) return;
-  if (ref.confianza === 'Baja' || !Array.isArray(ref.tramos) || !ref.tramos.length || !(ref.medianaUf > 0)) return;
+  const tramos = Array.isArray(ref.tramos) ? ref.tramos : [];
+  const hasRange = ref.minUf > 0 && ref.maxUf > ref.minUf;
+  if (ref.confianza === 'Baja' || !(ref.medianaUf > 0) || (!tramos.length && !hasRange)) return;
 
   const price = ufPrice.value;
-  const tramos = ref.tramos;
-  const marker = getPriceReferenceMarkerPosition(tramos, price);
-  const maxVentas = Math.max(...tramos.map(t => t.ventas), 1);
+  const chart = document.querySelector('#pPriceRefBlock .price-ref-chart');
+  const barsEl = document.getElementById('pPriceRefBars');
+  const axisEl = document.getElementById('pPriceRefAxis');
+  let markerPosition;
 
-  document.getElementById('pPriceRefBars').innerHTML = tramos.map((t, i) => {
-    const height = t.ventas ? Math.max(3, (t.ventas / maxVentas) * 100) : 0;
-    const rango = t.desde === null ? `Menos de ${formatUfAmount(t.hasta)}`
-      : t.hasta === null ? `${formatUfAmount(t.desde)} o más`
-      : `${formatUfAmount(t.desde)} a ${formatUfAmount(t.hasta - 1)}`;
-    return `<div class="price-ref-bar${i === marker.index ? ' is-own' : ''}" style="height:${height}%" title="${escapeHtml(rango)}: ${t.ventas} ventas"></div>`;
-  }).join('');
+  if (tramos.length) {
+    // Histograma: cuántas ventas hubo en cada tramo de precio.
+    chart.classList.remove('is-range');
+    const marker = getPriceReferenceMarkerPosition(tramos, price);
+    markerPosition = marker.position;
+    const maxVentas = Math.max(...tramos.map(t => t.ventas), 1);
+    barsEl.innerHTML = tramos.map((t, i) => {
+      const height = t.ventas ? Math.max(3, (t.ventas / maxVentas) * 100) : 0;
+      const rango = t.desde === null ? `Menos de ${formatUfAmount(t.hasta)}`
+        : t.hasta === null ? `${formatUfAmount(t.desde)} o más`
+        : `${formatUfAmount(t.desde)} a ${formatUfAmount(t.hasta - 1)}`;
+      return `<div class="price-ref-bar${i === marker.index ? ' is-own' : ''}" style="height:${height}%" title="${escapeHtml(rango)}: ${t.ventas} ventas"></div>`;
+    }).join('');
+    const axisValues = [1000, 2000, 3000, 5000];
+    axisEl.innerHTML = axisValues.map(value => {
+      const i = tramos.findIndex(t => t.desde === value);
+      if (i < 0) return '';
+      return `<span style="left:${(i / tramos.length) * 100}%">${escapeHtml(formatUfAmount(value))}</span>`;
+    }).join('');
+  } else {
+    // Sin tramos: rango real de la zona (venta más barata a más alta) con la mediana.
+    chart.classList.add('is-range');
+    const lo = Math.min(ref.minUf, price);
+    const hi = Math.max(ref.maxUf, price);
+    const pos = value => (value - lo) / (hi - lo);
+    markerPosition = pos(price);
+    const minPct = pos(ref.minUf) * 100;
+    const maxPct = pos(ref.maxUf) * 100;
+    barsEl.innerHTML =
+      `<div class="price-ref-range" style="left:${minPct}%;width:${maxPct - minPct}%"></div>` +
+      `<div class="price-ref-range-median" style="left:${pos(ref.medianaUf) * 100}%" title="Mediana ${escapeHtml(formatUfAmount(ref.medianaUf))}"></div>`;
+    axisEl.innerHTML =
+      `<span style="left:${Math.max(8, minPct)}%">${escapeHtml(formatUfAmount(ref.minUf))}</span>` +
+      `<span style="left:${Math.min(92, maxPct)}%">${escapeHtml(formatUfAmount(ref.maxUf))}</span>`;
+  }
 
-  const markerLeft = Math.min(0.96, Math.max(0.04, marker.position)) * 100;
+  const markerLeft = Math.min(0.96, Math.max(0.04, markerPosition)) * 100;
   document.getElementById('pPriceRefMarker').style.left = `${markerLeft}%`;
   const label = document.getElementById('pPriceRefMarkerLabel');
   label.textContent = formatUfAmount(price);
   label.style.left = markerLeft < 15 ? '0' : markerLeft > 85 ? '100%' : '50%';
   label.style.transform = markerLeft < 15 ? 'none' : markerLeft > 85 ? 'translateX(-100%)' : 'translateX(-50%)';
-
-  // Marcas del eje en los límites de algunos tramos.
-  const axisValues = [1000, 2000, 3000, 5000];
-  document.getElementById('pPriceRefAxis').innerHTML = axisValues.map(value => {
-    const i = tramos.findIndex(t => t.desde === value);
-    if (i < 0) return '';
-    return `<span style="left:${(i / tramos.length) * 100}%">${escapeHtml(formatUfAmount(value))}</span>`;
-  }).join('');
 
   const m2 = Number(property.m2) || 0;
   const ownUfM2 = m2 >= 20 ? price / m2 : 0;
@@ -6050,7 +6091,8 @@ async function renderPriceReference(property) {
   let badge = '';
   let verdict;
   if (diff < -PRICE_REF_NEUTRAL_BAND) {
-    badge = 'Gran oportunidad';
+    // "Gran oportunidad" solo desde 10% bajo la zona; entre 5% y 10%, "Buen precio".
+    badge = diff <= -0.10 ? 'Gran oportunidad' : 'Buen precio';
     verdict = `${pct}% más barata ${comparado}`;
   } else if (diff <= PRICE_REF_NEUTRAL_BAND) {
     verdict = 'Precio acorde a la zona';
