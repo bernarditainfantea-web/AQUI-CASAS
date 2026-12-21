@@ -6097,7 +6097,11 @@ async function renderPriceReference(property) {
   } else if (diff <= PRICE_REF_NEUTRAL_BAND) {
     verdict = 'Precio acorde a la zona';
   } else {
-    verdict = `${pct}% más cara ${comparado}`;
+    // No decimos "más cara": se presenta como casa premium del sector, con el dato real.
+    badge = 'Casa premium del sector';
+    verdict = basis === 'total'
+      ? `Precio ${pct}% sobre el valor típico del sector`
+      : `Precio por m² ${pct}% sobre el valor típico del sector`;
   }
 
   const radio = ref.radioKm >= 1 ? `${String(ref.radioKm).replace('.', ',')} km` : `${Math.round((ref.radioKm || 0.5) * 1000)} m`;
