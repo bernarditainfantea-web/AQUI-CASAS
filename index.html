@@ -1765,9 +1765,12 @@
       border-top:1px solid var(--border);
       box-shadow:0 -8px 24px rgba(15,43,91,.10);
     }
-    body.has-property-cta .property-sticky-cta{display:flex;justify-content:center}
-    body.has-property-cta .wa-btn{display:none}
-    body.has-property-cta{padding-bottom:84px}
+    /* Solo en celular: en escritorio la ficha queda como antes (botón flotante). */
+    @media (max-width:768px){
+      body.has-property-cta .property-sticky-cta{display:flex;justify-content:center}
+      body.has-property-cta .wa-btn{display:none}
+      body.has-property-cta{padding-bottom:84px}
+    }
     .property-sticky-cta button{
       min-height:50px;
       border:0;
