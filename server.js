@@ -731,6 +731,65 @@ async function handleProviderRequest(res, resourceName, reqQuery = {}, pathParam
   }
 }
 
+// Benchmark de mercado (UF/m²) por comuna y segmento. Se actualiza a mano
+// editando data/mercado-uf-m2.json; se lee una vez al iniciar el servidor.
+const MARKET_BENCHMARK = (() => {
+  try {
+    return require('./data/mercado-uf-m2.json');
+  } catch (error) {
+    console.error('No se pudo cargar data/mercado-uf-m2.json:', error.message);
+    return null;
+  }
+})();
+
+function marketKey(value) {
+  return String(value ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, '-');
+}
+
+function marketOperationKey(value) {
+  const key = marketKey(value);
+  if (['ve', 'venta', '1'].includes(key)) return 'venta';
+  if (['ar', 'at', 'arriendo', '2'].includes(key)) return 'arriendo';
+  return key;
+}
+
+app.get('/api/mercado', (req, res) => {
+  if (!MARKET_BENCHMARK) {
+    return res.status(503).json({ ok: false, error: 'Benchmark de mercado no disponible.' });
+  }
+
+  const comuna = marketKey(req.query.comuna);
+  const tipo = marketKey(req.query.tipo);
+  const operacion = marketOperationKey(req.query.operacion || 'venta');
+  const segment = MARKET_BENCHMARK.segmentos?.[`${tipo}|${operacion}`] || {};
+  const entry = segment[comuna];
+  const minAvisos = Number(MARKET_BENCHMARK.minAvisos) || 0;
+
+  if (!entry || !(entry.ufM2 > 0) || Number(entry.avisos) < minAvisos) {
+    return res.json({ ok: true, disponible: false });
+  }
+
+  res.set('Cache-Control', 'public, max-age=3600');
+  res.json({
+    ok: true,
+    disponible: true,
+    comuna: entry.comuna,
+    tipo,
+    operacion,
+    ufM2: entry.ufM2,
+    medianaUf: entry.medianaUf,
+    avisos: entry.avisos,
+    fuente: MARKET_BENCHMARK.fuente,
+    fuenteUrl: MARKET_BENCHMARK.fuenteUrl,
+    periodo: MARKET_BENCHMARK.periodo
+  });
+});
+
 app.use(express.static(__dirname));
 
 app.get('/api/health', (_req, res) => {

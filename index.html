@@ -953,6 +953,86 @@
       margin:0;
       white-space:pre-line;
     }
+    .market-compare{
+      display:grid;
+      gap:14px;
+      padding:20px 22px;
+      border-radius:20px;
+      background:var(--offwhite);
+      border:1px solid var(--border);
+      margin-bottom:16px;
+    }
+    .market-compare[hidden]{display:none}
+    .market-compare .property-page-section-title{font-size:1.4rem}
+    .market-compare-verdict{
+      margin:0;
+      font-weight:700;
+      color:var(--navy);
+      font-size:1.05rem;
+      line-height:1.4;
+    }
+    .market-compare-figures{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+    .market-compare-figures div{
+      background:var(--white);
+      border-radius:14px;
+      padding:12px 14px;
+    }
+    .market-compare-figures strong{
+      display:block;
+      font-family:var(--display-font);
+      font-size:1.35rem;
+      color:var(--navy);
+      letter-spacing:.03em;
+    }
+    .market-compare-figures span{
+      display:block;
+      margin-top:2px;
+      font-size:.8rem;
+      color:var(--muted);
+    }
+    .market-compare-scale{
+      position:relative;
+      height:22px;
+    }
+    .market-compare-track{
+      position:absolute;
+      left:0;right:0;top:50%;
+      height:6px;
+      transform:translateY(-50%);
+      border-radius:999px;
+      background:linear-gradient(90deg,rgba(15,43,91,.10),rgba(15,43,91,.22));
+    }
+    .market-compare-mark{
+      position:absolute;
+      top:50%;
+      transform:translate(-50%,-50%);
+      border-radius:999px;
+    }
+    .market-compare-mark--median{
+      width:3px;height:22px;
+      background:var(--navy);
+      border-radius:2px;
+    }
+    .market-compare-mark--own{
+      width:16px;height:16px;
+      background:var(--gold);
+      border:3px solid var(--white);
+      box-shadow:0 2px 6px rgba(15,43,91,.25);
+    }
+    .market-compare-note{
+      margin:0;
+      font-size:.78rem;
+      line-height:1.5;
+      color:var(--muted);
+    }
+    .market-compare-note a{color:inherit}
+    @media (max-width:520px){
+      .market-compare-figures{grid-template-columns:1fr}
+    }
     .property-page-actions{
       display:flex;
       gap:12px;
@@ -2904,6 +2984,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="property-page-address" id="pAddressBlock" style="display:none">
               <div class="property-page-section-title">Dirección</div>
               <div class="property-page-address-body" id="pDireccion"></div>
+            </div>
+            <div class="market-compare" id="pMarketBlock" hidden>
+              <div class="property-page-section-title">Comparación con el mercado</div>
+              <p class="market-compare-verdict" id="pMarketVerdict"></p>
+              <div class="market-compare-figures">
+                <div><strong id="pMarketOwn"></strong><span>Esta propiedad</span></div>
+                <div><strong id="pMarketMedian"></strong><span id="pMarketMedianLabel"></span></div>
+              </div>
+              <div class="market-compare-scale" aria-hidden="true">
+                <span class="market-compare-track"></span>
+                <span class="market-compare-mark market-compare-mark--median" id="pMarketMedianMark"></span>
+                <span class="market-compare-mark market-compare-mark--own" id="pMarketOwnMark"></span>
+              </div>
+              <p class="market-compare-note" id="pMarketNote"></p>
             </div>
             <details class="property-page-address" id="pDescriptionBlock">
               <summary>
@@ -5789,6 +5883,7 @@ function showPropertyPage(property) {
   ].filter(Boolean).map(item => `<span>${escapeHtml(item)}</span>`).join('') +
     (property.reservada ? '<span class="badge-reserved">Reservada</span>' : '');
   document.getElementById('pFeatures').innerHTML = renderFeatureMarkup(property.features || []);
+  renderMarketComparison(property);
   renderPropertyPageMedia(property);
   renderPropertyPageVideo(property);
   updatePropertyPageMap(property);
@@ -5797,6 +5892,81 @@ function showPropertyPage(property) {
   document.getElementById('pShareBtn').onclick = () => openPropertyMessage(property);
   window.scrollTo({ top: 0, behavior: 'auto' });
   syncAnchorsForRoute();
+}
+
+// Comparación UF/m² contra la mediana de mercado de la comuna.
+// El UF/m² de la propiedad se calcula al vuelo (siempre con el precio actual);
+// el benchmark viene de /api/mercado (data/mercado-uf-m2.json, actualizado a mano).
+const MARKET_MIN_M2 = 20;
+const MARKET_NEUTRAL_BAND = 0.05;
+let marketComparisonRequest = 0;
+
+function formatUfPerM2(value) {
+  return `${Number(value).toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} UF/m²`;
+}
+
+function getPropertyUfPerM2(property) {
+  const m2 = Number(property.m2) || 0;
+  if (m2 < MARKET_MIN_M2) return 0;
+  const ufPrice = getPropertyPriceForMode(property, 'UF');
+  if (ufPrice.currency !== 'UF' || !(ufPrice.value > 0)) return 0;
+  return ufPrice.value / m2;
+}
+
+async function renderMarketComparison(property) {
+  const block = document.getElementById('pMarketBlock');
+  const requestId = ++marketComparisonRequest;
+  block.hidden = true;
+
+  const ownUfM2 = getPropertyUfPerM2(property);
+  if (!ownUfM2 || !property.comuna) return;
+
+  let market;
+  try {
+    const params = new URLSearchParams({
+      comuna: property.comuna,
+      tipo: property.tipo || '',
+      operacion: property.operacion || ''
+    });
+    const response = await fetch(`/api/mercado?${params}`, { headers: { Accept: 'application/json' } });
+    if (!response.ok) return;
+    market = await response.json();
+  } catch (error) {
+    return;
+  }
+
+  // Si el usuario cambió de propiedad mientras cargaba, no pintar datos viejos.
+  if (requestId !== marketComparisonRequest || !market?.disponible || !(market.ufM2 > 0)) return;
+
+  const diff = (ownUfM2 - market.ufM2) / market.ufM2;
+  const pct = Math.round(Math.abs(diff) * 100);
+  const tipoLabel = String(property.tipo || 'propiedades').toLowerCase();
+  const tipoPlural = tipoLabel.endsWith('s') ? tipoLabel : `${tipoLabel}s`;
+
+  let verdict;
+  if (Math.abs(diff) <= MARKET_NEUTRAL_BAND) {
+    verdict = `Precio por m² en línea con el mercado de ${market.comuna}.`;
+  } else if (diff < 0) {
+    verdict = `Precio por m² un ${pct}% bajo la mediana de ${tipoPlural} en ${market.comuna}.`;
+  } else {
+    verdict = `Precio por m² un ${pct}% sobre la mediana de ${tipoPlural} en ${market.comuna}.`;
+  }
+
+  const scaleMax = Math.max(ownUfM2, market.ufM2) * 1.3;
+  const toPct = value => `${Math.min(97, Math.max(3, (value / scaleMax) * 100)).toFixed(1)}%`;
+
+  document.getElementById('pMarketVerdict').textContent = verdict;
+  document.getElementById('pMarketOwn').textContent = formatUfPerM2(ownUfM2);
+  document.getElementById('pMarketMedian').textContent = formatUfPerM2(market.ufM2);
+  document.getElementById('pMarketMedianLabel').textContent = `Mediana ${tipoPlural} en ${String(property.operacion || 'venta').toLowerCase()}, ${market.comuna}`;
+  document.getElementById('pMarketOwnMark').style.left = toPct(ownUfM2);
+  document.getElementById('pMarketMedianMark').style.left = toPct(market.ufM2);
+  document.getElementById('pMarketNote').innerHTML =
+    `Calculado con ${escapeHtml(String(property.m2))} m² construidos. ` +
+    `Mediana de avisos publicados en ${escapeHtml(market.comuna)} (${escapeHtml(market.periodo || '')}), ` +
+    `fuente: <a href="${escapeHtml(market.fuenteUrl || '#')}" target="_blank" rel="noopener">${escapeHtml(market.fuente || 'referencia de mercado')}</a>. ` +
+    'Son precios de publicación, no de cierre, y no consideran terreno, estado ni terminaciones. Es una referencia, no una tasación.';
+  block.hidden = false;
 }
 
 async function goToProperty(id, options = {}) {

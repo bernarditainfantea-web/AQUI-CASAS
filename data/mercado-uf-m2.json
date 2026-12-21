@@ -1,0 +1,30 @@
+{
+  "fuente": "Propertia, precios por comuna",
+  "fuenteUrl": "https://propertia.cl/precios",
+  "periodo": "diciembre 2026",
+  "consultado": "2026-12-21",
+  "metodologia": "Mediana de UF/m² de avisos activos en venta (precio de publicación, no de cierre). Solo avisos con superficie útil entre 20 y 1.000 m².",
+  "notas": "El número de avisos que publica la fuente suma casas y departamentos. Talagante tiene una mediana de 13.900 UF: probablemente incluye parcelas, revisar antes de confiar en ese valor.",
+  "minAvisos": 20,
+  "segmentos": {
+    "casa|venta": {
+      "maipu":         { "comuna": "Maipú",         "ufM2": 35.9, "medianaUf": 3245,  "avisos": 134 },
+      "la-florida":    { "comuna": "La Florida",    "ufM2": 50.1, "medianaUf": 5057,  "avisos": 178 },
+      "puente-alto":   { "comuna": "Puente Alto",   "ufM2": 33.1, "medianaUf": 2885,  "avisos": 73 },
+      "buin":          { "comuna": "Buin",          "ufM2": 35.4, "medianaUf": 3702,  "avisos": 82 },
+      "san-bernardo":  { "comuna": "San Bernardo",  "ufM2": 37.1, "medianaUf": 3510,  "avisos": 99 },
+      "penaflor":      { "comuna": "Peñaflor",      "ufM2": 42.1, "medianaUf": 6000,  "avisos": 29 },
+      "talagante":     { "comuna": "Talagante",     "ufM2": 43.4, "medianaUf": 13900, "avisos": 64 },
+      "padre-hurtado": { "comuna": "Padre Hurtado", "ufM2": 47.4, "medianaUf": 6443,  "avisos": 30 },
+      "lampa":         { "comuna": "Lampa",         "ufM2": 37.5, "medianaUf": 4900,  "avisos": 11 },
+      "cerrillos":     { "comuna": "Cerrillos",     "ufM2": 44.1, "medianaUf": 3906,  "avisos": 11 },
+      "coquimbo":      { "comuna": "Coquimbo",      "ufM2": 30.9, "medianaUf": 4164,  "avisos": 136 }
+    },
+    "departamento|venta": {
+      "maipu":        { "comuna": "Maipú",        "ufM2": 42.1, "medianaUf": 1923, "avisos": 134 },
+      "la-florida":   { "comuna": "La Florida",   "ufM2": 63.8, "medianaUf": 3177, "avisos": 178 },
+      "san-bernardo": { "comuna": "San Bernardo", "ufM2": 38.6, "medianaUf": 2537, "avisos": 99 },
+      "coquimbo":     { "comuna": "Coquimbo",     "ufM2": 57.1, "medianaUf": 3602, "avisos": 136 }
+    }
+  }
+}
