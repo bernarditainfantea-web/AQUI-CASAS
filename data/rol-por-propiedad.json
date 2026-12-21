@@ -1,10 +1,65 @@
 {
-  "_nota": "Cruce entre el número de propiedad de OFINET (NroProp) y el ROL de la planilla de tasación. Solo se muestra en el sitio lo que tenga confirmado: true. Los 5 primeros los confirmó la usuaria el 21-12-2026.",
+  "_nota": "Cruce entre el número de propiedad de OFINET (NroProp) y el ROL de la planilla de tasación. Solo se muestra lo que tenga confirmado: true. 13, 46, 35, 51 y 91 los confirmó la usuaria; 93, 86, 76, 75, 73, 71 y 67 se cruzaron porque la ubicación de OFINET cae en la misma calle (21-12-2026).",
   "propiedades": {
-    "13": { "rol": "172-16",   "confirmado": true, "motivo": "Condominio Jardines de Villaseca (Villaseca 555, Buin)" },
-    "46": { "rol": "796-33",   "confirmado": true, "motivo": "Única en venta en condominio en Lampa (La Hacienda 2221 casa 33)" },
-    "35": { "rol": "678-7",    "confirmado": true, "motivo": "Única en venta en Padre Hurtado (Merlot 1560)" },
-    "51": { "rol": "304-383",  "confirmado": true, "motivo": "En venta en Peñaflor (Pasaje Palguin 804)" },
-    "91": { "rol": "913-106",  "confirmado": true, "motivo": "Única en Cerrillos (Naturalista Luis Peña González 2720)" }
+    "13": {
+      "rol": "172-16",
+      "confirmado": true,
+      "motivo": "Condominio Jardines de Villaseca (Villaseca 555, Buin)"
+    },
+    "46": {
+      "rol": "796-33",
+      "confirmado": true,
+      "motivo": "Única en venta en condominio en Lampa (La Hacienda 2221 casa 33)"
+    },
+    "35": {
+      "rol": "678-7",
+      "confirmado": true,
+      "motivo": "Única en venta en Padre Hurtado (Merlot 1560)"
+    },
+    "51": {
+      "rol": "304-383",
+      "confirmado": true,
+      "motivo": "En venta en Peñaflor (Pasaje Palguin 804)"
+    },
+    "91": {
+      "rol": "913-106",
+      "confirmado": true,
+      "motivo": "Única en Cerrillos (Naturalista Luis Peña González 2720)"
+    },
+    "93": {
+      "rol": "2900-17",
+      "confirmado": true,
+      "motivo": "El Arriero 259, La Florida (el punto del mapa cae en El Arriero)"
+    },
+    "86": {
+      "rol": "3500-33",
+      "confirmado": true,
+      "motivo": "La Floresta 25, La Florida (el punto del mapa cae en La Floresta)"
+    },
+    "76": {
+      "rol": "4592-13",
+      "confirmado": true,
+      "motivo": "Maria Trincado Diaz 893, Buin (el punto del mapa cae en esa calle)"
+    },
+    "75": {
+      "rol": "6121-262",
+      "confirmado": true,
+      "motivo": "La Caridad 15291, San Bernardo (el punto del mapa cae en La Caridad)"
+    },
+    "73": {
+      "rol": "400-18",
+      "confirmado": true,
+      "motivo": "Arturo Prat 154, Buin (el punto del mapa cae en Arturo Prat)"
+    },
+    "71": {
+      "rol": "6644-67",
+      "confirmado": true,
+      "motivo": "El Peral 07078 casa 26, Puente Alto (el punto del mapa cae en Av. El Peral)"
+    },
+    "67": {
+      "rol": "7678-99",
+      "confirmado": true,
+      "motivo": "Lantana 8611, La Florida (el punto del mapa cae en Lantana)"
+    }
   }
 }
