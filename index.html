@@ -977,6 +977,7 @@
       border-radius:999px;
     }
     .price-ref-badge:empty{display:none}
+    .price-ref-headline strong:empty{display:none}
     .price-ref-headline strong{font-size:1.15rem;color:var(--navy);line-height:1.35}
     .price-ref-chart{
       position:relative;
@@ -6097,11 +6098,9 @@ async function renderPriceReference(property) {
   } else if (diff <= PRICE_REF_NEUTRAL_BAND) {
     verdict = 'Precio acorde a la zona';
   } else {
-    // No decimos "más cara": se presenta como casa premium del sector, con el dato real.
+    // Sobre la zona: solo la etiqueta, sin porcentaje (decisión de la usuaria).
     badge = 'Casa premium del sector';
-    verdict = basis === 'total'
-      ? `Precio ${pct}% sobre el valor típico del sector`
-      : `Precio por m² ${pct}% sobre el valor típico del sector`;
+    verdict = '';
   }
 
   const radio = ref.radioKm >= 1 ? `${String(ref.radioKm).replace('.', ',')} km` : `${Math.round((ref.radioKm || 0.5) * 1000)} m`;
