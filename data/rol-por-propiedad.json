@@ -1,10 +1,10 @@
 {
-  "_nota": "Cruce entre el número de propiedad de OFINET (NroProp) y el ROL de la planilla de tasación. Solo se muestra en el sitio lo que tenga confirmado: true. Las marcadas false son cruces probables que falta revisar.",
+  "_nota": "Cruce entre el número de propiedad de OFINET (NroProp) y el ROL de la planilla de tasación. Solo se muestra en el sitio lo que tenga confirmado: true. Los 5 primeros los confirmó la usuaria el 21-12-2026.",
   "propiedades": {
-    "13": { "rol": "172-16",   "confirmado": false, "motivo": "Condominio Jardines de Villaseca (Villaseca 555, Buin)" },
-    "46": { "rol": "796-33",   "confirmado": false, "motivo": "Única en venta en condominio en Lampa (La Hacienda 2221 casa 33)" },
-    "35": { "rol": "678-7",    "confirmado": false, "motivo": "Única en venta en Padre Hurtado (Merlot 1560)" },
-    "51": { "rol": "304-383",  "confirmado": false, "motivo": "En venta en Peñaflor (Pasaje Palguin 804)" },
-    "91": { "rol": "913-106",  "confirmado": false, "motivo": "Única en Cerrillos (Naturalista Luis Peña González 2720)" }
+    "13": { "rol": "172-16",   "confirmado": true, "motivo": "Condominio Jardines de Villaseca (Villaseca 555, Buin)" },
+    "46": { "rol": "796-33",   "confirmado": true, "motivo": "Única en venta en condominio en Lampa (La Hacienda 2221 casa 33)" },
+    "35": { "rol": "678-7",    "confirmado": true, "motivo": "Única en venta en Padre Hurtado (Merlot 1560)" },
+    "51": { "rol": "304-383",  "confirmado": true, "motivo": "En venta en Peñaflor (Pasaje Palguin 804)" },
+    "91": { "rol": "913-106",  "confirmado": true, "motivo": "Única en Cerrillos (Naturalista Luis Peña González 2720)" }
   }
 }

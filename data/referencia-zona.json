@@ -16,7 +16,7 @@
       "ufM2Mediana": 44.5,
       "m2MedianoZona": 57.0,
       "confianza": "Media",
-      "confirmado": false,
+      "confirmado": true,
       "tramos": [
         {
           "desde": null,
@@ -78,7 +78,7 @@
       "ufM2Mediana": 35.5,
       "m2MedianoZona": 56.0,
       "confianza": "Alta",
-      "confirmado": false,
+      "confirmado": true,
       "tramos": [
         {
           "desde": null,
@@ -140,7 +140,7 @@
       "ufM2Mediana": 42.3,
       "m2MedianoZona": 57.0,
       "confianza": "Media",
-      "confirmado": false,
+      "confirmado": true,
       "tramos": [
         {
           "desde": null,
@@ -202,7 +202,7 @@
       "ufM2Mediana": 38.9,
       "m2MedianoZona": 68.0,
       "confianza": "Alta",
-      "confirmado": false,
+      "confirmado": true,
       "tramos": [
         {
           "desde": null,
@@ -264,7 +264,7 @@
       "ufM2Mediana": 50.0,
       "m2MedianoZona": 59.0,
       "confianza": "Alta",
-      "confirmado": false,
+      "confirmado": true,
       "tramos": [
         {
           "desde": null,
