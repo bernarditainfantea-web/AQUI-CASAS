@@ -964,7 +964,20 @@
     }
     .price-ref[hidden]{display:none}
     .price-ref .property-page-section-title{font-size:1.4rem}
-    .price-ref-subtitle{margin:0;font-size:.9rem;color:var(--muted)}
+    .price-ref-headline{display:grid;gap:6px;justify-items:start}
+    .price-ref-badge{
+      display:inline-block;
+      background:var(--gold);
+      color:var(--navy);
+      font-weight:800;
+      font-size:.85rem;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      padding:5px 12px;
+      border-radius:999px;
+    }
+    .price-ref-badge:empty{display:none}
+    .price-ref-headline strong{font-size:1.15rem;color:var(--navy);line-height:1.35}
     .price-ref-chart{
       position:relative;
       height:170px;
@@ -1016,21 +1029,6 @@
       transform:translateX(-50%);
       white-space:nowrap;
     }
-    .price-ref-verdict{
-      margin:4px 0 0;
-      font-weight:700;
-      font-size:1.05rem;
-      color:var(--navy);
-    }
-    .price-ref-rows{display:grid;gap:6px}
-    .price-ref-rows div{
-      display:flex;
-      justify-content:space-between;
-      gap:12px;
-      font-size:.95rem;
-      color:var(--ink);
-    }
-    .price-ref-rows strong{color:var(--navy)}
     .price-ref-note{
       margin:0;
       font-size:.78rem;
@@ -2991,7 +2989,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="price-ref" id="pPriceRefBlock" hidden>
               <div class="property-page-section-title">Referencia de precios</div>
-              <p class="price-ref-subtitle" id="pPriceRefSubtitle"></p>
+              <div class="price-ref-headline">
+                <span class="price-ref-badge" id="pPriceRefBadge"></span>
+                <strong id="pPriceRefVerdict"></strong>
+              </div>
               <div class="price-ref-chart">
                 <div class="price-ref-marker" id="pPriceRefMarker">
                   <span class="price-ref-marker-label" id="pPriceRefMarkerLabel"></span>
@@ -2999,12 +3000,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="price-ref-bars" id="pPriceRefBars"></div>
               </div>
               <div class="price-ref-axis" id="pPriceRefAxis"></div>
-              <p class="price-ref-verdict" id="pPriceRefVerdict"></p>
-              <div class="price-ref-rows">
-                <div><span>Precio por m², esta propiedad</span><strong id="pPriceRefOwnM2"></strong></div>
-                <div><span>Precio por m², zona (mediana)</span><strong id="pPriceRefZoneM2"></strong></div>
-                <div><span>Precio típico en la zona (mediana)</span><strong id="pPriceRefZoneAvg"></strong></div>
-              </div>
               <p class="price-ref-note" id="pPriceRefNote"></p>
             </div>
             <details class="property-page-address" id="pDescriptionBlock">
@@ -5908,6 +5903,7 @@ function showPropertyPage(property) {
 // que la URL lleve ?referencia=preview para revisar cruces pendientes.
 const PRICE_REF_NEUTRAL_BAND = 0.05;
 const PRICE_REF_SIZE_BAND = 0.10;
+const PRICE_REF_SHOW_ABOVE = false;
 let priceReferenceRequest = 0;
 
 function formatUfAmount(value) {
@@ -5997,28 +5993,27 @@ async function renderPriceReference(property) {
     diff = (ownUfM2 - ref.ufM2Mediana) / ref.ufM2Mediana;
     basis = 'm2';
   }
-  const suffix = basis === 'total' ? 'que el precio típico de la zona' : 'por m² que la zona';
+  // Solo se muestra cuando la casa está bajo o en línea con la zona.
+  // Para mostrarlo siempre, cambiar PRICE_REF_SHOW_ABOVE a true.
+  if (diff > PRICE_REF_NEUTRAL_BAND && !PRICE_REF_SHOW_ABOVE) return;
+  const pct = Math.round(Math.abs(diff) * 100);
+  const comparado = basis === 'total' ? 'que las casas de la zona' : 'por m² que las casas de la zona';
+  let badge = '';
   let verdict;
-  if (Math.abs(diff) <= PRICE_REF_NEUTRAL_BAND) {
-    verdict = basis === 'total' ? 'Precio en línea con el precio típico de la zona.' : 'Precio por m² en línea con la zona.';
-  } else if (diff < 0) {
-    verdict = `Propiedad ${Math.round(Math.abs(diff) * 100)}% más barata ${suffix}.`;
+  if (diff < -PRICE_REF_NEUTRAL_BAND) {
+    badge = 'Gran oportunidad';
+    verdict = `${pct}% más barata ${comparado}`;
+  } else if (diff <= PRICE_REF_NEUTRAL_BAND) {
+    verdict = 'Precio acorde a la zona';
   } else {
-    verdict = `Propiedad ${Math.round(diff * 100)}% más cara ${suffix}.`;
+    verdict = `${pct}% más cara ${comparado}`;
   }
 
   const radio = ref.radioKm >= 1 ? `${String(ref.radioKm).replace('.', ',')} km` : `${Math.round((ref.radioKm || 0.5) * 1000)} m`;
-  const tipo = String(ref.tipo || 'propiedades').toLowerCase();
-  const tipoPlural = tipo === 'depto' ? 'departamentos' : `${tipo}s`;
-  document.getElementById('pPriceRefSubtitle').textContent = `${ref.ventas} ${tipoPlural} vendidas a menos de ${radio} (${ref.periodo}).`;
+  document.getElementById('pPriceRefBadge').textContent = badge;
   document.getElementById('pPriceRefVerdict').textContent = verdict;
-  document.getElementById('pPriceRefOwnM2').textContent = ownUfM2 ? formatUfM2Value(ownUfM2) : '—';
-  document.getElementById('pPriceRefZoneM2').textContent = ref.ufM2Mediana ? formatUfM2Value(ref.ufM2Mediana) : '—';
-  document.getElementById('pPriceRefZoneAvg').textContent = formatUfAmount(ref.medianaUf);
   document.getElementById('pPriceRefNote').textContent =
-    `Fuente: ${ref.fuente}. Casas típicas de la zona: ${Math.round(ref.m2MedianoZona || 0)} m²; esta: ${m2} m². ` +
-    'No considera estado, terminaciones ni ampliaciones. Es una referencia, no una tasación.' +
-    (ref.confirmado ? '' : ' [VISTA PREVIA: cruce sin confirmar]');
+    `Según ${ref.ventas} ventas reales a menos de ${radio} (CBR, ${ref.periodo}).` + (ref.confirmado ? '' : ' · Vista previa');
   block.hidden = false;
 }
 
