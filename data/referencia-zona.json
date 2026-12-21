@@ -1,0 +1,317 @@
+{
+  "fuente": "Compraventas inscritas en el Conservador de Bienes Raíces (vía HousePricing)",
+  "periodo": "2025–2026",
+  "actualizado": "2026-12-21",
+  "propiedades": {
+    "13": {
+      "rol": "172-16",
+      "comuna": "Buin",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 32,
+      "minUf": 1151.0,
+      "promedioUf": 2726.0,
+      "medianaUf": 2644.0,
+      "maxUf": 5800.0,
+      "ufM2Mediana": 44.5,
+      "m2MedianoZona": 57.0,
+      "confianza": "Media",
+      "confirmado": false,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 1
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 5
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 8
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 6
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 10
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 1
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 1
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
+    "46": {
+      "rol": "796-33",
+      "comuna": "Lampa",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 71,
+      "minUf": 1055.0,
+      "promedioUf": 2230.0,
+      "medianaUf": 2000.0,
+      "maxUf": 4207.0,
+      "ufM2Mediana": 35.5,
+      "m2MedianoZona": 56.0,
+      "confianza": "Alta",
+      "confirmado": false,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 14
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 21
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 12
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 10
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 10
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 4
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 0
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
+    "35": {
+      "rol": "678-7",
+      "comuna": "Padre Hurtado",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 16,
+      "minUf": 1505.0,
+      "promedioUf": 2388.0,
+      "medianaUf": 2358.0,
+      "maxUf": 3316.0,
+      "ufM2Mediana": 42.3,
+      "m2MedianoZona": 57.0,
+      "confianza": "Media",
+      "confirmado": false,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 0
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 4
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 5
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 3
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 4
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 0
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 0
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
+    "51": {
+      "rol": "304-383",
+      "comuna": "Peñaflor",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 33,
+      "minUf": 1306.0,
+      "promedioUf": 2841.0,
+      "medianaUf": 2610.0,
+      "maxUf": 6804.0,
+      "ufM2Mediana": 38.9,
+      "m2MedianoZona": 68.0,
+      "confianza": "Alta",
+      "confirmado": false,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 1
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 6
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 8
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 6
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 8
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 3
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 1
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
+    "91": {
+      "rol": "913-106",
+      "comuna": "Cerrillos",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 23,
+      "minUf": 1981.0,
+      "promedioUf": 3372.0,
+      "medianaUf": 3148.0,
+      "maxUf": 5723.0,
+      "ufM2Mediana": 50.0,
+      "m2MedianoZona": 59.0,
+      "confianza": "Alta",
+      "confirmado": false,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 0
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 1
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 3
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 2
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 12
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 3
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 2
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    }
+  }
+}
