@@ -3,30 +3,92 @@
   "periodo": "2025–2026",
   "actualizado": "2026-12-21",
   "propiedades": {
-    "13": {
-      "rol": "172-16",
-      "comuna": "Buin",
+    "95": {
+      "rol": null,
+      "comuna": "Maipú",
       "tipo": "Casa",
       "radioKm": 0.5,
-      "ventas": 32,
-      "minUf": 1151.0,
-      "promedioUf": 2726.0,
-      "medianaUf": 2644.0,
-      "maxUf": 5800.0,
-      "ufM2Mediana": 44.5,
-      "m2MedianoZona": 57.0,
-      "confianza": "Media",
+      "ventas": 107,
+      "minUf": 773.0,
+      "promedioUf": 2076.0,
+      "medianaUf": 2082.0,
+      "maxUf": 3795.0,
+      "ufM2Mediana": 40.5,
+      "m2MedianoZona": 48.0,
+      "confianza": "Alta",
       "confirmado": true,
       "tramos": [
         {
           "desde": null,
           "hasta": 1000,
-          "ventas": 0
+          "ventas": 3
         },
         {
           "desde": 1000,
           "hasta": 1500,
+          "ventas": 18
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 24
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 40
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 12
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 10
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 0
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 0
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
+    "94": {
+      "rol": null,
+      "comuna": "Talagante",
+      "tipo": "Casa",
+      "radioKm": 1.0,
+      "ventas": 21,
+      "minUf": 884.0,
+      "promedioUf": 2834.0,
+      "medianaUf": 2482.0,
+      "maxUf": 4894.0,
+      "ufM2Mediana": 33.4,
+      "m2MedianoZona": 84.0,
+      "confianza": "Alta",
+      "confirmado": true,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
           "ventas": 1
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 4
         },
         {
           "desde": 1500,
@@ -36,275 +98,27 @@
         {
           "desde": 2000,
           "hasta": 2500,
-          "ventas": 8
+          "ventas": 1
         },
         {
           "desde": 2500,
           "hasta": 3000,
-          "ventas": 6
+          "ventas": 0
         },
         {
           "desde": 3000,
           "hasta": 4000,
-          "ventas": 10
-        },
-        {
-          "desde": 4000,
-          "hasta": 5000,
-          "ventas": 1
-        },
-        {
-          "desde": 5000,
-          "hasta": 7000,
-          "ventas": 1
-        },
-        {
-          "desde": 7000,
-          "hasta": null,
-          "ventas": 0
-        }
-      ]
-    },
-    "46": {
-      "rol": "796-33",
-      "comuna": "Lampa",
-      "tipo": "Casa",
-      "radioKm": 0.5,
-      "ventas": 71,
-      "minUf": 1055.0,
-      "promedioUf": 2230.0,
-      "medianaUf": 2000.0,
-      "maxUf": 4207.0,
-      "ufM2Mediana": 35.5,
-      "m2MedianoZona": 56.0,
-      "confianza": "Alta",
-      "confirmado": true,
-      "tramos": [
-        {
-          "desde": null,
-          "hasta": 1000,
-          "ventas": 0
-        },
-        {
-          "desde": 1000,
-          "hasta": 1500,
-          "ventas": 14
-        },
-        {
-          "desde": 1500,
-          "hasta": 2000,
-          "ventas": 21
-        },
-        {
-          "desde": 2000,
-          "hasta": 2500,
-          "ventas": 12
-        },
-        {
-          "desde": 2500,
-          "hasta": 3000,
-          "ventas": 10
-        },
-        {
-          "desde": 3000,
-          "hasta": 4000,
-          "ventas": 10
-        },
-        {
-          "desde": 4000,
-          "hasta": 5000,
-          "ventas": 4
-        },
-        {
-          "desde": 5000,
-          "hasta": 7000,
-          "ventas": 0
-        },
-        {
-          "desde": 7000,
-          "hasta": null,
-          "ventas": 0
-        }
-      ]
-    },
-    "35": {
-      "rol": "678-7",
-      "comuna": "Padre Hurtado",
-      "tipo": "Casa",
-      "radioKm": 0.5,
-      "ventas": 16,
-      "minUf": 1505.0,
-      "promedioUf": 2388.0,
-      "medianaUf": 2358.0,
-      "maxUf": 3316.0,
-      "ufM2Mediana": 42.3,
-      "m2MedianoZona": 57.0,
-      "confianza": "Media",
-      "confirmado": true,
-      "tramos": [
-        {
-          "desde": null,
-          "hasta": 1000,
-          "ventas": 0
-        },
-        {
-          "desde": 1000,
-          "hasta": 1500,
-          "ventas": 0
-        },
-        {
-          "desde": 1500,
-          "hasta": 2000,
-          "ventas": 4
-        },
-        {
-          "desde": 2000,
-          "hasta": 2500,
-          "ventas": 5
-        },
-        {
-          "desde": 2500,
-          "hasta": 3000,
           "ventas": 3
         },
         {
-          "desde": 3000,
-          "hasta": 4000,
-          "ventas": 4
-        },
-        {
           "desde": 4000,
           "hasta": 5000,
-          "ventas": 0
+          "ventas": 7
         },
         {
           "desde": 5000,
           "hasta": 7000,
           "ventas": 0
-        },
-        {
-          "desde": 7000,
-          "hasta": null,
-          "ventas": 0
-        }
-      ]
-    },
-    "51": {
-      "rol": "304-383",
-      "comuna": "Peñaflor",
-      "tipo": "Casa",
-      "radioKm": 0.5,
-      "ventas": 33,
-      "minUf": 1306.0,
-      "promedioUf": 2841.0,
-      "medianaUf": 2610.0,
-      "maxUf": 6804.0,
-      "ufM2Mediana": 38.9,
-      "m2MedianoZona": 68.0,
-      "confianza": "Alta",
-      "confirmado": true,
-      "tramos": [
-        {
-          "desde": null,
-          "hasta": 1000,
-          "ventas": 0
-        },
-        {
-          "desde": 1000,
-          "hasta": 1500,
-          "ventas": 1
-        },
-        {
-          "desde": 1500,
-          "hasta": 2000,
-          "ventas": 6
-        },
-        {
-          "desde": 2000,
-          "hasta": 2500,
-          "ventas": 8
-        },
-        {
-          "desde": 2500,
-          "hasta": 3000,
-          "ventas": 6
-        },
-        {
-          "desde": 3000,
-          "hasta": 4000,
-          "ventas": 8
-        },
-        {
-          "desde": 4000,
-          "hasta": 5000,
-          "ventas": 3
-        },
-        {
-          "desde": 5000,
-          "hasta": 7000,
-          "ventas": 1
-        },
-        {
-          "desde": 7000,
-          "hasta": null,
-          "ventas": 0
-        }
-      ]
-    },
-    "91": {
-      "rol": "913-106",
-      "comuna": "Cerrillos",
-      "tipo": "Casa",
-      "radioKm": 0.5,
-      "ventas": 23,
-      "minUf": 1981.0,
-      "promedioUf": 3372.0,
-      "medianaUf": 3148.0,
-      "maxUf": 5723.0,
-      "ufM2Mediana": 50.0,
-      "m2MedianoZona": 59.0,
-      "confianza": "Alta",
-      "confirmado": true,
-      "tramos": [
-        {
-          "desde": null,
-          "hasta": 1000,
-          "ventas": 0
-        },
-        {
-          "desde": 1000,
-          "hasta": 1500,
-          "ventas": 0
-        },
-        {
-          "desde": 1500,
-          "hasta": 2000,
-          "ventas": 1
-        },
-        {
-          "desde": 2000,
-          "hasta": 2500,
-          "ventas": 3
-        },
-        {
-          "desde": 2500,
-          "hasta": 3000,
-          "ventas": 2
-        },
-        {
-          "desde": 3000,
-          "hasta": 4000,
-          "ventas": 12
-        },
-        {
-          "desde": 4000,
-          "hasta": 5000,
-          "ventas": 3
-        },
-        {
-          "desde": 5000,
-          "hasta": 7000,
-          "ventas": 2
         },
         {
           "desde": 7000,
@@ -314,18 +128,18 @@
       ]
     },
     "93": {
-      "rol": "2900-17",
+      "rol": null,
       "comuna": "La Florida",
       "tipo": "Casa",
       "radioKm": 0.5,
-      "ventas": 48,
+      "ventas": 50,
       "minUf": 1224.0,
-      "promedioUf": 2911.0,
-      "medianaUf": 3134.0,
+      "promedioUf": 2890.0,
+      "medianaUf": 3114.0,
       "maxUf": 4650.0,
       "ufM2Mediana": 39.4,
       "m2MedianoZona": 68.0,
-      "confianza": "Media",
+      "confianza": "Alta",
       "confirmado": true,
       "tramos": [
         {
@@ -346,7 +160,7 @@
         {
           "desde": 2000,
           "hasta": 2500,
-          "ventas": 6
+          "ventas": 8
         },
         {
           "desde": 2500,
@@ -375,19 +189,205 @@
         }
       ]
     },
+    "91": {
+      "rol": null,
+      "comuna": "Cerrillos",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 59,
+      "minUf": 1389.0,
+      "promedioUf": 3317.0,
+      "medianaUf": 3102.0,
+      "maxUf": 6128.0,
+      "ufM2Mediana": 41.9,
+      "m2MedianoZona": 82.0,
+      "confianza": "Alta",
+      "confirmado": true,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 2
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 5
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 5
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 13
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 19
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 8
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 7
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
+    "90": {
+      "rol": null,
+      "comuna": "Maipú",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 81,
+      "minUf": 765.0,
+      "promedioUf": 2080.0,
+      "medianaUf": 2045.0,
+      "maxUf": 5544.0,
+      "ufM2Mediana": 40.3,
+      "m2MedianoZona": 47.0,
+      "confianza": "Alta",
+      "confirmado": true,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 3
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 17
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 16
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 24
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 14
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 6
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 0
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 1
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
+    "87": {
+      "rol": null,
+      "comuna": "Coquimbo",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 123,
+      "minUf": 1400.0,
+      "promedioUf": 3567.0,
+      "medianaUf": 3630.0,
+      "maxUf": 4990.0,
+      "ufM2Mediana": 49.4,
+      "m2MedianoZona": 78.0,
+      "confianza": "Alta",
+      "confirmado": true,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 1
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 6
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 2
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 3
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 86
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 25
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 0
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
     "86": {
-      "rol": "3500-33",
+      "rol": null,
       "comuna": "La Florida",
       "tipo": "Casa",
       "radioKm": 0.5,
-      "ventas": 39,
+      "ventas": 38,
       "minUf": 1224.0,
-      "promedioUf": 2809.0,
-      "medianaUf": 2600.0,
+      "promedioUf": 2767.0,
+      "medianaUf": 2578.0,
       "maxUf": 5338.0,
-      "ufM2Mediana": 36.4,
+      "ufM2Mediana": 35.5,
       "m2MedianoZona": 78.0,
-      "confianza": "Media",
+      "confianza": "Alta",
       "confirmado": true,
       "tramos": [
         {
@@ -423,7 +423,7 @@
         {
           "desde": 4000,
           "hasta": 5000,
-          "ventas": 5
+          "ventas": 4
         },
         {
           "desde": 5000,
@@ -437,8 +437,70 @@
         }
       ]
     },
+    "82": {
+      "rol": null,
+      "comuna": "Maipú",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 102,
+      "minUf": 1064.0,
+      "promedioUf": 3035.0,
+      "medianaUf": 3096.0,
+      "maxUf": 4500.0,
+      "ufM2Mediana": 41.6,
+      "m2MedianoZona": 75.5,
+      "confianza": "Alta",
+      "confirmado": true,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 1
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 11
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 15
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 18
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 43
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 14
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 0
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
     "76": {
-      "rol": "4592-13",
+      "rol": null,
       "comuna": "Buin",
       "tipo": "Casa",
       "radioKm": 0.5,
@@ -449,7 +511,7 @@
       "maxUf": 4734.0,
       "ufM2Mediana": 45.0,
       "m2MedianoZona": 62.0,
-      "confianza": "Media",
+      "confianza": "Alta",
       "confirmado": true,
       "tramos": [
         {
@@ -500,16 +562,16 @@
       ]
     },
     "75": {
-      "rol": "6121-262",
+      "rol": null,
       "comuna": "San Bernardo",
       "tipo": "Casa",
       "radioKm": 0.5,
-      "ventas": 90,
+      "ventas": 87,
       "minUf": 781.0,
-      "promedioUf": 1549.0,
-      "medianaUf": 1415.0,
+      "promedioUf": 1561.0,
+      "medianaUf": 1420.0,
       "maxUf": 3002.0,
-      "ufM2Mediana": 31.4,
+      "ufM2Mediana": 30.9,
       "m2MedianoZona": 44.0,
       "confianza": "Alta",
       "confirmado": true,
@@ -517,17 +579,17 @@
         {
           "desde": null,
           "hasta": 1000,
-          "ventas": 7
+          "ventas": 6
         },
         {
           "desde": 1000,
           "hasta": 1500,
-          "ventas": 44
+          "ventas": 43
         },
         {
           "desde": 1500,
           "hasta": 2000,
-          "ventas": 20
+          "ventas": 19
         },
         {
           "desde": 2000,
@@ -562,7 +624,7 @@
       ]
     },
     "73": {
-      "rol": "400-18",
+      "rol": null,
       "comuna": "Buin",
       "tipo": "Casa",
       "radioKm": 0.5,
@@ -573,7 +635,7 @@
       "maxUf": 3336.0,
       "ufM2Mediana": 46.2,
       "m2MedianoZona": 60.0,
-      "confianza": "Media",
+      "confianza": "Alta",
       "confirmado": true,
       "tramos": [
         {
@@ -624,16 +686,16 @@
       ]
     },
     "71": {
-      "rol": "6644-67",
+      "rol": null,
       "comuna": "Puente Alto",
       "tipo": "Casa",
       "radioKm": 0.5,
-      "ventas": 151,
-      "minUf": 1969.0,
-      "promedioUf": 5751.0,
-      "medianaUf": 5808.0,
+      "ventas": 128,
+      "minUf": 1951.0,
+      "promedioUf": 5672.0,
+      "medianaUf": 5800.0,
       "maxUf": 8259.0,
-      "ufM2Mediana": 61.9,
+      "ufM2Mediana": 59.9,
       "m2MedianoZona": 100.0,
       "confianza": "Alta",
       "confirmado": true,
@@ -651,7 +713,7 @@
         {
           "desde": 1500,
           "hasta": 2000,
-          "ventas": 1
+          "ventas": 2
         },
         {
           "desde": 2000,
@@ -671,31 +733,31 @@
         {
           "desde": 4000,
           "hasta": 5000,
-          "ventas": 17
+          "ventas": 16
         },
         {
           "desde": 5000,
           "hasta": 7000,
-          "ventas": 104
+          "ventas": 84
         },
         {
           "desde": 7000,
           "hasta": null,
-          "ventas": 18
+          "ventas": 15
         }
       ]
     },
     "67": {
-      "rol": "7678-99",
+      "rol": null,
       "comuna": "La Florida",
       "tipo": "Casa",
       "radioKm": 0.5,
-      "ventas": 54,
+      "ventas": 55,
       "minUf": 1696.0,
-      "promedioUf": 4563.0,
-      "medianaUf": 4805.0,
+      "promedioUf": 4433.0,
+      "medianaUf": 4782.0,
       "maxUf": 7380.0,
-      "ufM2Mediana": 47.7,
+      "ufM2Mediana": 47.5,
       "m2MedianoZona": 94.0,
       "confianza": "Alta",
       "confirmado": true,
@@ -718,12 +780,12 @@
         {
           "desde": 2000,
           "hasta": 2500,
-          "ventas": 4
+          "ventas": 5
         },
         {
           "desde": 2500,
           "hasta": 3000,
-          "ventas": 3
+          "ventas": 4
         },
         {
           "desde": 3000,
@@ -743,105 +805,71 @@
         {
           "desde": 7000,
           "hasta": null,
-          "ventas": 3
+          "ventas": 2
         }
       ]
-    },
-    "95": {
-      "rol": null,
-      "comuna": "Maipú",
-      "tipo": "Casa",
-      "radioKm": 0.5,
-      "ventas": 103,
-      "minUf": 773.0,
-      "promedioUf": 2094.0,
-      "medianaUf": 2100.0,
-      "maxUf": 3795.0,
-      "ufM2Mediana": 40.5,
-      "m2MedianoZona": 48.0,
-      "confianza": "Alta",
-      "confirmado": true,
-      "tramos": []
-    },
-    "90": {
-      "rol": null,
-      "comuna": "Maipú",
-      "tipo": "Casa",
-      "radioKm": 0.5,
-      "ventas": 81,
-      "minUf": 765.0,
-      "promedioUf": 2094.0,
-      "medianaUf": 2069.0,
-      "maxUf": 5544.0,
-      "ufM2Mediana": 40.9,
-      "m2MedianoZona": 47.0,
-      "confianza": "Media",
-      "confirmado": true,
-      "tramos": []
-    },
-    "82": {
-      "rol": null,
-      "comuna": "Maipú",
-      "tipo": "Casa",
-      "radioKm": 0.5,
-      "ventas": 125,
-      "minUf": 962.0,
-      "promedioUf": 2886.0,
-      "medianaUf": 2942.0,
-      "maxUf": 4500.0,
-      "ufM2Mediana": 41.4,
-      "m2MedianoZona": 71.0,
-      "confianza": "Alta",
-      "confirmado": true,
-      "tramos": []
-    },
-    "94": {
-      "rol": null,
-      "comuna": "Talagante",
-      "tipo": "Casa",
-      "radioKm": 1.0,
-      "ventas": 36,
-      "minUf": 884.0,
-      "promedioUf": 2690.0,
-      "medianaUf": 1853.0,
-      "maxUf": 5522.0,
-      "ufM2Mediana": 33.4,
-      "m2MedianoZona": 73.5,
-      "confianza": "Media",
-      "confirmado": true,
-      "tramos": []
-    },
-    "87": {
-      "rol": null,
-      "comuna": "Coquimbo",
-      "tipo": "Casa",
-      "radioKm": 0.5,
-      "ventas": 123,
-      "minUf": 1400.0,
-      "promedioUf": 3567.0,
-      "medianaUf": 3630.0,
-      "maxUf": 4990.0,
-      "ufM2Mediana": 49.4,
-      "m2MedianoZona": 78.0,
-      "confianza": "Alta",
-      "confirmado": true,
-      "tramos": []
     },
     "57": {
       "rol": null,
       "comuna": "Coquimbo",
       "tipo": "Casa",
       "radioKm": 0.5,
-      "ventas": 26,
+      "ventas": 28,
       "minUf": 1975.0,
-      "promedioUf": 5665.0,
+      "promedioUf": 5645.0,
       "medianaUf": 5168.0,
       "maxUf": 11900.0,
       "ufM2Mediana": 53.0,
       "m2MedianoZona": 91.0,
-      "confianza": "Media",
+      "confianza": "Alta",
       "confirmado": true,
-      "tramos": []
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 0
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 1
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 1
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 3
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 2
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 4
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 9
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 8
+        }
+      ]
     },
     "53": {
       "rol": null,
@@ -850,14 +878,308 @@
       "radioKm": 0.5,
       "ventas": 32,
       "minUf": 1236.0,
-      "promedioUf": 2412.0,
-      "medianaUf": 2195.0,
-      "maxUf": 5070.0,
-      "ufM2Mediana": 41.2,
+      "promedioUf": 2241.0,
+      "medianaUf": 2157.0,
+      "maxUf": 4203.0,
+      "ufM2Mediana": 37.4,
+      "m2MedianoZona": 55.0,
+      "confianza": "Alta",
+      "confirmado": true,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 6
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 4
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 11
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 7
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 3
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 1
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 0
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
+    "51": {
+      "rol": null,
+      "comuna": "Peñaflor",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 34,
+      "minUf": 1030.0,
+      "promedioUf": 2770.0,
+      "medianaUf": 2589.0,
+      "maxUf": 6804.0,
+      "ufM2Mediana": 39.3,
+      "m2MedianoZona": 64.0,
+      "confianza": "Alta",
+      "confirmado": true,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 3
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 6
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 7
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 5
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 9
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 3
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 1
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
+    "46": {
+      "rol": null,
+      "comuna": "Lampa",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 71,
+      "minUf": 1055.0,
+      "promedioUf": 2239.0,
+      "medianaUf": 1983.0,
+      "maxUf": 4490.0,
+      "ufM2Mediana": 34.7,
+      "m2MedianoZona": 56.0,
+      "confianza": "Alta",
+      "confirmado": true,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 17
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 19
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 9
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 11
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 11
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 4
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 0
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
+    "35": {
+      "rol": null,
+      "comuna": "Padre Hurtado",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 15,
+      "minUf": 1505.0,
+      "promedioUf": 2308.0,
+      "medianaUf": 2283.0,
+      "maxUf": 3150.0,
+      "ufM2Mediana": 40.1,
       "m2MedianoZona": 57.0,
       "confianza": "Media",
       "confirmado": true,
-      "tramos": []
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 0
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 5
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 4
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 3
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 3
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 0
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 0
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
+    },
+    "13": {
+      "rol": null,
+      "comuna": "Buin",
+      "tipo": "Casa",
+      "radioKm": 0.5,
+      "ventas": 36,
+      "minUf": 1151.0,
+      "promedioUf": 2730.0,
+      "medianaUf": 2580.0,
+      "maxUf": 5800.0,
+      "ufM2Mediana": 44.5,
+      "m2MedianoZona": 57.0,
+      "confianza": "Alta",
+      "confirmado": true,
+      "tramos": [
+        {
+          "desde": null,
+          "hasta": 1000,
+          "ventas": 0
+        },
+        {
+          "desde": 1000,
+          "hasta": 1500,
+          "ventas": 1
+        },
+        {
+          "desde": 1500,
+          "hasta": 2000,
+          "ventas": 7
+        },
+        {
+          "desde": 2000,
+          "hasta": 2500,
+          "ventas": 8
+        },
+        {
+          "desde": 2500,
+          "hasta": 3000,
+          "ventas": 7
+        },
+        {
+          "desde": 3000,
+          "hasta": 4000,
+          "ventas": 10
+        },
+        {
+          "desde": 4000,
+          "hasta": 5000,
+          "ventas": 2
+        },
+        {
+          "desde": 5000,
+          "hasta": 7000,
+          "ventas": 1
+        },
+        {
+          "desde": 7000,
+          "hasta": null,
+          "ventas": 0
+        }
+      ]
     }
   }
 }
